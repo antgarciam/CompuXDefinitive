@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+  eureka-server:
+    build: ./CompuX-master/eureka-server
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - compux-network
+  
+  api-gateway:
+    build: ./CompuX-master/api-gateway
+    container_name: api-gateway
+    ports:
+      - "8098:8098"
+    depends_on:
+      - eureka-server
+    networks:
+      - compux-network
+  
+  comentario:
+    build: ./CompuX-master/comentario
+    container_name: servicio-comentario
+    depends_on:
+      - eureka-server
+    networks:
+      - compux-network
+  
+  compra:
+    build: ./CompuX-master/compra
+    container_name: servicio-compra
+    depends_on:
+      - eureka-server
+    networks:
+      - compux-network
+  
+  descuento:
+    build: ./CompuX-master/descuento
+    container_name: servicio-descuento
+    depends_on:
+      - eureka-server
+    networks:
+      - compux-network
+  
+  informe:
+    build: ./CompuX-master/informe
+    container_name: servicio-informe
+    depends_on:
+      - eureka-server
+    networks:
+      - compux-network
+  
+  mensaje:
+    build: ./CompuX-master/mensaje
+    container_name: servicio-mensaje
+    depends_on:
+      - eureka-server
+    networks:
+      - compux-network
+  
+  productos:
+    build: ./CompuX-master/productos
+    container_name: servicio-productos
+    depends_on:
+      - eureka-server
+    networks:
+      - compux-network
+
+  usuario: 
+    build: ./CompuX-master/usuario
+    container_name: servicio-usuario
+    depends_on:
+      - eureka-server
+    networks:
+      - compux-network
+  
+networks:
+  compux-network:
+    driver: bridge
+
