@@ -15,7 +15,7 @@ import com.promociones.descuento.Repository.DescuentoRepository;
         CommandLineRunner init(DescuentoRepository repository){
             return args -> {
                 if(repository.count() == 0 ){
-                    repository.save(new DescuentoModel(null,1,"Descuento por apertura", "Porcentaje", 0.5, LocalDateTime.now().minusDays(1), 
+                    repository.save(new DescuentoModel(null,1,"Descuento por apertura", "PORCENTAJE", 0.5, LocalDateTime.now().minusDays(1), 
                     LocalDateTime.now().plusDays(10), true ));
                 }
             };
