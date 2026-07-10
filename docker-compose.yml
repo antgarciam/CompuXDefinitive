@@ -1,6 +1,19 @@
 version: '3.8'
 
 services:
+  base-datos:
+    image: mysql:8.0
+    container_name: mi-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: compux_db
+      MYSQL_ROOT_PASSWORD:  root
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - compux-network
+
   eureka-server:
     build: ./CompuX-master/eureka-server
     container_name: eureka-server
@@ -22,6 +35,8 @@ services:
   comentario:
     build: ./CompuX-master/comentario
     container_name: servicio-comentario
+    ports:
+      - "8084:8084"
     depends_on:
       - eureka-server
     networks:
@@ -30,6 +45,8 @@ services:
   compra:
     build: ./CompuX-master/compra
     container_name: servicio-compra
+    ports:
+      - "8085:8085"
     depends_on:
       - eureka-server
     networks:
@@ -38,6 +55,8 @@ services:
   descuento:
     build: ./CompuX-master/descuento
     container_name: servicio-descuento
+    ports:
+      - "8083:8083"
     depends_on:
       - eureka-server
     networks:
@@ -46,6 +65,8 @@ services:
   informe:
     build: ./CompuX-master/informe
     container_name: servicio-informe
+    ports:
+      - "8087:8087"
     depends_on:
       - eureka-server
     networks:
@@ -54,6 +75,8 @@ services:
   mensaje:
     build: ./CompuX-master/mensaje
     container_name: servicio-mensaje
+    ports:
+      - "8086:8086"
     depends_on:
       - eureka-server
     networks:
@@ -62,6 +85,8 @@ services:
   productos:
     build: ./CompuX-master/productos
     container_name: servicio-productos
+    ports:
+      - "8081:8081"
     depends_on:
       - eureka-server
     networks:
@@ -70,6 +95,8 @@ services:
   usuario: 
     build: ./CompuX-master/usuario
     container_name: servicio-usuario
+    ports:
+      - "8080:8080"
     depends_on:
       - eureka-server
     networks:

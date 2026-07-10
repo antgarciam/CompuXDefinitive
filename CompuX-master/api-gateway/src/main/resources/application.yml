@@ -38,17 +38,18 @@ spring:
                           uri: lb://USUARIO
                           predicates:
                             - Path=/usuario,/usuario/**
+                        - id: swagger-global
+                          uri: lb://API-GATEWAY
+                          predicates:
+                            - Path=/v3/api-docs/**, /swagger-ui/**, /swagger-ui.html
 eureka:
     client:
         register-with-eureka: true
         fetch-registry: true
         service-url:
-            defaultZone: http://localhost:8761/eureka/
+            defaultZone: http://eureka-server:8761/eureka/
     instance:
         prefer-ip-address: true
-        ip-address: 127.0.0.1
-        hostname: 127.0.0.1
-        instance-id: 127.0.0.1:${spring.application.name}:${server.port}
 logging:
     level:
         org.springframework.cloud.gateway: DEBUG
